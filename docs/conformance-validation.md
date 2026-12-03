@@ -177,8 +177,8 @@ an unnatural workaround.
 ## Import Review Notes
 
 - 2026-12-03: Reviewed the complete frozen-layout delta from
-  `b543712441436d7b561286690cc28b06b7ca030a` to specification candidate
-  `33f5e230e9a566f2a4417ca28c42fb7a49224046`. The importer selects all ten
+  `b543712441436d7b561286690cc28b06b7ca030a` to the merged specification
+  `9295d4c7c72ec2cb5b7c9056a3164f1d1bed293d`. The importer selects all ten
   suites from `conformance/v1alpha1/` into local `fixtures/v1alpha1/`, stages
   the selected tree before replacement, preserves other version trees, and
   retains destination and source symlink rejection. The fixture loader and
@@ -191,9 +191,9 @@ an unnatural workaround.
   notices retain their existing scope and terms. Public contracts, runtime
   behavior and both import styles remain unchanged. The existing
   `yaml-sigil-traits` requirement `~0.4.3-rc.1` is retained for this adoption.
-  This preview must be rebound to the actual merged specification SHA before
-  integration. Traits #125 and rs #175 remain open for the exact-commit book and
-  lifecycle checkpoint reviews after spec #95 and #96.
+  Reimporting from the merged commit produced the same artifact bytes as the
+  preview. Traits #125 and rs #175 remain open for the book and lifecycle
+  checkpoint reviews after spec #95 and #96.
 - 2026-11-02: Reviewed and refreshed local artifacts from public
   `NVIDIA/yaml-sigil-spec` `main` at
   `b543712441436d7b561286690cc28b06b7ca030a`, advancing the reviewed revision

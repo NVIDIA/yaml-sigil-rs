@@ -26,7 +26,7 @@ not the portable contract in
 
 The artifacts under `fixtures/v1alpha1/` are curated imports from the
 [YamlSigil specification conformance suite][upstream-conformance] at commit
-`33f5e230e9a566f2a4417ca28c42fb7a49224046`. The upstream documentation is
+`9295d4c7c72ec2cb5b7c9056a3164f1d1bed293d`. The upstream documentation is
 authoritative for the fixture inventory, expected outcomes, provenance,
 regeneration process, and deliberately incomplete coverage.
 
@@ -49,4 +49,4 @@ artifacts and notices. When the imported specification revision changes,
 update the pinned upstream link in this README and add a matching entry to
 `docs/conformance-validation.md` in the same commit.
 
-[upstream-conformance]: https://github.com/NVIDIA/yaml-sigil-spec/tree/33f5e230e9a566f2a4417ca28c42fb7a49224046/conformance/v1alpha1
+[upstream-conformance]: https://github.com/NVIDIA/yaml-sigil-spec/tree/9295d4c7c72ec2cb5b7c9056a3164f1d1bed293d/conformance/v1alpha1
