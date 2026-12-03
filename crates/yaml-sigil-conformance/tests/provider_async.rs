@@ -3,7 +3,7 @@
 
 //! Focused existing P-256 fixtures through downstream async provider APIs.
 //!
-//! Fixture bytes and public values remain in fixtures/alg-ecdsa with their
+//! Fixture bytes and public values remain in fixtures/v1alpha1/alg-ecdsa with their
 //! existing provenance and source terms in THIRD_PARTY_NOTICES.md. This test
 //! adds no copied constants or new cryptographic validation rules.
 

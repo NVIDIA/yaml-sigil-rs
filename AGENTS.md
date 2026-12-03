@@ -103,7 +103,7 @@ Local implementation inputs:
   for protobuf wire codegen.
 - `crates/yaml-sigil-core/spec/schema/YamlSigilSignature.v1alpha1.schema.json`
   for the optional JSON Schema validation helper.
-- `crates/yaml-sigil-conformance/fixtures/` for conformance tests.
+- `crates/yaml-sigil-conformance/fixtures/v1alpha1/` for conformance tests.
 - `THIRD_PARTY_NOTICES.md` and
   `crates/yaml-sigil-conformance/THIRD_PARTY_NOTICES.md` for notices that
   accompany imported conformance material.

@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: Copyright 2026 NVIDIA CORPORATION & AFFILIATES
 // SPDX-License-Identifier: Apache-2.0
 
-//! Schema alignment suite — `fixtures/schema-alignment/`.
+//! Schema alignment suite — `fixtures/v1alpha1/schema-alignment/`.
 //! Asserts that `alg:` strings and `Algorithm` enum values accepted or rejected
 //! by `Verifier::pre_verify` match the spec's mapping. The suite also pins
 //! empty-signature rejection before runtime algorithm-support classification.

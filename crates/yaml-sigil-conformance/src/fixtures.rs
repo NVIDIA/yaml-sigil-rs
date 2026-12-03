@@ -10,7 +10,7 @@
 use std::path::{Path, PathBuf};
 
 /// Crate-relative root for local conformance fixtures, evaluated at compile time.
-pub const FIXTURES_ROOT_LITERAL: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/fixtures");
+pub const FIXTURES_ROOT_LITERAL: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/fixtures/v1alpha1");
 
 /// Returns the absolute path to the local conformance fixtures as a [`PathBuf`].
 pub fn fixtures_root() -> PathBuf {
@@ -115,7 +115,7 @@ mod tests {
     #[test]
     fn fixture_paths_resolve_under_vendored_root() {
         let root = fixtures_root();
-        assert!(root.ends_with("fixtures"));
+        assert!(root.ends_with("fixtures/v1alpha1"));
         let path = fixture_path("base64", "empty.txt");
         assert!(path.starts_with(&root));
         assert!(path.ends_with("base64/empty.txt"));

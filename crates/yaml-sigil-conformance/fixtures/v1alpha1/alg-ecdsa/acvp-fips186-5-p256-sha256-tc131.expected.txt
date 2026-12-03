@@ -1,7 +1,7 @@
 # NIST ACVP-Server FIPS 186-5 ECDSA SigGen AFT vector.
 # Source:        https://github.com/usnistgov/ACVP-Server @ 15c0f3deeefbfa8cb6cd32a99e1ca3b738c66bf0
 # Upstream path: gen-val/json-files/ECDSA-SigGen-FIPS186-5/internalProjection.json
-# (see vendor/acvp/README.md for the manual-verification hash steps)
+# (see ../../rebuild-rs/vendor/acvp/README.md for the manual-verification hash steps)
 #
 # tgId:        14
 # tcId:        131

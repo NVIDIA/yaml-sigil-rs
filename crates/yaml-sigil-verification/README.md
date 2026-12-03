@@ -1,7 +1,7 @@
 # yaml-sigil-verification
 
 `yaml-sigil-verification` verifies
-[`yaml-sigil`](https://github.com/NVIDIA/yaml-sigil-spec#tldr) documents and
+[`yaml-sigil`](https://github.com/NVIDIA/yaml-sigil-spec/blob/main/v1alpha1/README.md#tldr) documents and
 their signatures in YAML and protobuf forms.
 
 Use this crate to check document structure, verify Ed25519 or ECDSA P-256

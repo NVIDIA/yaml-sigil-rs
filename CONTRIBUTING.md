@@ -4,7 +4,7 @@
 run diagnostics, and draft changes, then review the result as the responsible
 author before submitting it.
 
-Repository writers use [`MAINTAINERS.md`](MAINTAINERS.md) for exact-head test
+Repository writers use [`MAINTAINERS.md`](https://github.com/NVIDIA/yaml-sigil-rs/blob/main/MAINTAINERS.md) for exact-head test
 authorization, protected-policy staging, merges, exceptions, and reverts.
 
 ## Understand your contribution
@@ -68,7 +68,7 @@ promotion and successful validation on `main`, target `main` for subsequent
 work unless maintainers advertise a separately activated support line.
 Retained recovery refs are closed to contribution intake and routine
 synchronization. Follow the
-[retirement procedure](MAINTAINERS.md#retire-abandon-or-restart-a-line).
+[retirement procedure](https://github.com/NVIDIA/yaml-sigil-rs/blob/main/MAINTAINERS.md#retire-abandon-or-restart-a-line).
 
 Apply a fix needed by both lines to `main` first; the release coordinator moves
 it forward. Protected CI, admission, and release-policy changes always target
@@ -77,7 +77,7 @@ from a coordination ref.
 
 Squash is the default integration method on either base. A trusted writer may
 preserve an intentional commit series only through the separately authorized
-procedure in [`MAINTAINERS.md`](MAINTAINERS.md).
+procedure in [`MAINTAINERS.md`](https://github.com/NVIDIA/yaml-sigil-rs/blob/main/MAINTAINERS.md).
 
 ## Preserve serialization backend boundaries
 

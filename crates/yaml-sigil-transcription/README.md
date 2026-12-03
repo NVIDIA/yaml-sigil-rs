@@ -1,7 +1,7 @@
 # yaml-sigil-transcription
 
 `yaml-sigil-transcription` composes
-[`yaml-sigil`](https://github.com/NVIDIA/yaml-sigil-spec#tldr) artifacts from
+[`yaml-sigil`](https://github.com/NVIDIA/yaml-sigil-spec/blob/main/v1alpha1/README.md#tldr) artifacts from
 document and signature components. It also decomposes artifacts into those
 components. Both operations support YAML and protobuf forms.
 

@@ -1,7 +1,7 @@
 # yaml-sigil-core
 
 `yaml-sigil-core` parses and encodes
-[`yaml-sigil`](https://github.com/NVIDIA/yaml-sigil-spec#tldr) documents. It
+[`yaml-sigil`](https://github.com/NVIDIA/yaml-sigil-spec/blob/main/v1alpha1/README.md#tldr) documents. It
 supplies the shared document helpers used by the API crates.
 
 Use this crate when you need decomposition, payload invariants, signature
@@ -183,9 +183,9 @@ The YAML and protobuf algorithm identifiers map as follows:
 
 Protobuf wire value `0`, `ALGORITHM_UNSPECIFIED`, is invalid. Read the
 `yaml-sigil` specification for the complete
-[signature-document semantics](https://github.com/NVIDIA/yaml-sigil-spec/blob/b543712441436d7b561286690cc28b06b7ca030a/README.md#the-signature-document)
+[signature-document semantics](https://github.com/NVIDIA/yaml-sigil-spec/blob/33f5e230e9a566f2a4417ca28c42fb7a49224046/v1alpha1/README.md#the-signature-document)
 and
-[base64 requirements](https://github.com/NVIDIA/yaml-sigil-spec/blob/b543712441436d7b561286690cc28b06b7ca030a/base64-requirements.md).
+[base64 requirements](https://github.com/NVIDIA/yaml-sigil-spec/blob/33f5e230e9a566f2a4417ca28c42fb7a49224046/v1alpha1/base64-requirements.md).
 
 ## Third-party material
 

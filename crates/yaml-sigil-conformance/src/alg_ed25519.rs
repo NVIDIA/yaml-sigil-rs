@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: Copyright 2026 NVIDIA CORPORATION & AFFILIATES
 // SPDX-License-Identifier: Apache-2.0
 
-//! Ed25519 suite — `fixtures/alg-ed25519/`.
+//! Ed25519 suite — `fixtures/v1alpha1/alg-ed25519/`.
 //! Covers RFC 8032 §7.1 Test 1/2, noncanonical encodings, small-order key
 //! rejection via the implementation resolver, stable re-sign,
 //! and `algorithm_parameters` rejection on both verify and sign.

@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: Copyright 2026 NVIDIA CORPORATION & AFFILIATES
 // SPDX-License-Identifier: Apache-2.0
 
-//! ECDSA P-256 / SHA-256 suite — `fixtures/alg-ecdsa/`.
+//! ECDSA P-256 / SHA-256 suite — `fixtures/v1alpha1/alg-ecdsa/`.
 //! Happy path + ACVP vector, high-S / low-S acceptance, invalid component
 //! ranges, non-fixed-width signatures, bad-key rejection via the
 //! implementation resolver, two-nonce instability, and

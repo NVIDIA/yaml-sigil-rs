@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: Copyright 2026 NVIDIA CORPORATION & AFFILIATES
 // SPDX-License-Identifier: Apache-2.0
 
-//! Base64 profile suite — `fixtures/base64/`.
+//! Base64 profile suite — `fixtures/v1alpha1/base64/`.
 //! YamlSigil uses URL-safe base64 without padding; trailing-bit hygiene is
 //! mandated for raw 64-octet signatures. This suite asserts both directions
 //! (accept / reject) against the implementation's actual decoder.

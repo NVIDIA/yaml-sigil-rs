@@ -111,16 +111,16 @@ reviewing a `yaml-sigil-spec` update for impact on this workspace.
 
    ```shell
    git -C target/spec-update/yaml-sigil-spec diff --stat <old-spec-ref>..<new-spec-ref> -- \
-     README.md \
-     signing-api.md \
-     verification-api.md \
-     transcription-api.md \
-     transcoding.md \
-     base64-requirements.md \
-     algorithms/ \
+     v1alpha1/README.md \
+     v1alpha1/signing-api.md \
+     v1alpha1/verification-api.md \
+     v1alpha1/transcription-api.md \
+     v1alpha1/transcoding.md \
+     v1alpha1/base64-requirements.md \
+     algorithms/v1alpha1/ \
      proto/yaml_sigil/v1alpha1/yaml_sigil.proto \
      schema/YamlSigilSignature.v1alpha1.schema.json \
-     conformance/
+     conformance/v1alpha1/
    ```
 
    Review any unlisted changed files that could affect imported artifacts,
@@ -217,3 +217,20 @@ reviewing a `yaml-sigil-spec` update for impact on this workspace.
    test-key, and xtask packages unpublished. Update
    `yaml-sigil-traits` first when the public contract changes, then update this
    workspace's `yaml-sigil-traits` dependency.
+
+## Versioned layout checkpoints
+
+Select the exact merged specification relocation commit. Its normative entry
+point is `v1alpha1/README.md`; review that tree, `algorithms/v1alpha1/`, and
+`conformance/v1alpha1/` with the stationary proto and schema artifacts.
+The importer selects all ten suites from `conformance/v1alpha1/` and stages
+them before replacing local `fixtures/v1alpha1/`. Preserve source and
+destination symlink protections, failed-import retry, other version trees,
+and the relative sidecar paths to the conformance crate's notice.
+
+Record the exact spec commit, selected registry traits version, and validated
+implementation revision in the import review. Keep the layout adoption
+independent of later book and lifecycle changes. Reference issue #175 without
+closing it; after spec #95 and #96 land, record each exact commit and a matching
+PR or a reason no change is needed. Do not infer draft support from the frozen
+layout. Preserve `v1alpha1` behavior and both public import styles.
