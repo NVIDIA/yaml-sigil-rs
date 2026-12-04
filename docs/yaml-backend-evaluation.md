@@ -6,7 +6,7 @@ have implementation context. It is not a user-facing support matrix.
 
 ## Current Implementation
 
-`yaml-sigil-core` uses `noyalib` `0.0.57` as its private backend for
+`yaml-sigil-core` uses `noyalib` `0.0.64` as its private backend for
 `YamlSigilSignature.v1alpha1` YAML signature documents. The root `Cargo.toml`
 declares the dependency with an exact version pin, and
 `crates/yaml-sigil-core` inherits it with `noyalib = { workspace = true }`.
@@ -113,11 +113,20 @@ error contract.
 The unpublished
 `tests/downstream/noyalib-0-0-53` fixture exact-pins `noyalib` `0.0.53` with
 only its `std` feature. Cargo resolves that release independently alongside the
-workspace's `0.0.57` backend. The fixture passes values in both directions and
+workspace's `0.0.64` backend. The fixture passes values in both directions and
 compares parsed `SignatureDocument` values rather than serialized YAML bytes.
 This is same-library, cross-version characterization. It does not demonstrate
 cross-backend YAML portability, promise permanent support for either release,
 or make `noyalib` public API.
+
+## December 2026 Validation
+
+On 2026-12-03, the `0.0.64` candidate and `0.0.57` baseline passed the
+existing signature-carrier parsing, byte and parser-budget, canonical emission,
+and artifact round-trip regressions. Both passed the conformance suites
+without fixture or expected-outcome changes. The independent `0.0.53`
+downstream fixture passed against `0.0.64`, comparing semantic values in both
+directions. The parser policies and resource limits above remain unchanged.
 
 ## Historical Findings
 
