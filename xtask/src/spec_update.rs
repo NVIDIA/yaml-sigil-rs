@@ -24,6 +24,7 @@ const SOURCE_THIRD_PARTY_NOTICES: &str = "THIRD_PARTY_NOTICES.md";
 const DEST_THIRD_PARTY_NOTICES: &str = "THIRD_PARTY_NOTICES.md";
 const DEST_CONFORMANCE_THIRD_PARTY_NOTICES: &str =
     "crates/yaml-sigil-conformance/THIRD_PARTY_NOTICES.md";
+const FIXTURE_VERSION: &str = "v1alpha1";
 
 const FIXTURE_DIRS: &[&str] = &[
     "alg-ecdsa",
@@ -172,23 +173,52 @@ fn copy_file(source_root: &Path, source_rel: &str, dest_root: &Path, dest_rel: &
 }
 
 fn mirror_fixtures(checkout: &Path, root: &Path) -> Result<()> {
-    let source = checkout.join("conformance");
-    let dest = root.join("crates/yaml-sigil-conformance/fixtures");
+    let source = checkout.join("conformance").join(FIXTURE_VERSION);
+    let parent = root.join("crates/yaml-sigil-conformance/fixtures");
+    let dest = parent.join(FIXTURE_VERSION);
 
     checked_destination(root, &dest)?;
-    if dest.exists() {
-        fs::remove_dir_all(&dest).with_context(|| format!("remove {}", dest.display()))?;
+    if !checked_source_metadata(checkout, &source)?.is_dir() {
+        bail!(
+            "fixture version source is not a directory: {}",
+            source.display()
+        );
     }
-    fs::create_dir_all(&dest).with_context(|| format!("create {}", dest.display()))?;
+    fs::create_dir_all(&parent).with_context(|| format!("create {}", parent.display()))?;
+    // Copy and validate every selected suite before replacing the working tree.
+    // A failed import drops only staging, preserving the previous version and
+    // every other version. Keep staging on the destination filesystem for rename.
+    let staging = tempfile::Builder::new()
+        .prefix(".spec-import-")
+        .tempdir_in(&parent)?;
+    let selected = staging.path().join(FIXTURE_VERSION);
+    fs::create_dir(&selected)?;
 
     for fixture_dir in FIXTURE_DIRS {
-        copy_tree(
-            checkout,
-            &source.join(fixture_dir),
-            root,
-            &dest.join(fixture_dir),
-        )?;
+        let suite = source.join(fixture_dir);
+        if !checked_source_metadata(checkout, &suite)?.is_dir() {
+            bail!("fixture suite is not a directory: {}", suite.display());
+        }
+        copy_tree(checkout, &suite, root, &selected.join(fixture_dir))?;
     }
+    checked_destination(root, &dest)?;
+    let previous = staging.path().join("previous");
+    let had_previous = dest.exists();
+    if had_previous {
+        fs::rename(&dest, &previous).context("retain previous fixture version")?;
+    }
+    if let Err(error) = fs::rename(&selected, &dest) {
+        if had_previous && let Err(restore) = fs::rename(&previous, &dest) {
+            // Preserve the only prior copy if rollback itself fails.
+            let retained = staging.keep();
+            bail!(
+                "replace fixtures: {error}; rollback: {restore}; previous copy retained at {}",
+                retained.display()
+            );
+        }
+        return Err(error).context("replace selected fixture version");
+    }
+    staging.close().context("remove fixture import staging")?;
     Ok(())
 }
 
@@ -354,6 +384,49 @@ mod tests {
         );
         assert!(!dest.join("README.md").exists());
         fs::remove_dir_all(root).expect("remove test root");
+    }
+
+    #[test]
+    fn fixture_import_failure_preserves_previous_tree_and_retry_replaces_only_selected_version() {
+        let temporary = tempfile::tempdir().unwrap();
+        let checkout = temporary.path().join("checkout");
+        let workspace = temporary.path().join("workspace");
+        let fixtures = workspace.join("crates/yaml-sigil-conformance/fixtures");
+        fs::create_dir_all(fixtures.join("v1alpha1/base64")).unwrap();
+        fs::create_dir_all(fixtures.join("future")).unwrap();
+        fs::write(fixtures.join("v1alpha1/base64/previous.txt"), b"previous").unwrap();
+        fs::write(fixtures.join("future/sentinel"), b"other version").unwrap();
+        for suite in FIXTURE_DIRS {
+            let source = checkout.join("conformance/v1alpha1").join(suite);
+            fs::create_dir_all(&source).unwrap();
+            fs::write(source.join("case.txt"), suite).unwrap();
+        }
+        let missing = checkout.join("conformance/v1alpha1/yaml-signature-conformance");
+        fs::remove_dir_all(&missing).unwrap();
+        assert!(mirror_fixtures(&checkout, &workspace).is_err());
+        assert_eq!(
+            fs::read(fixtures.join("v1alpha1/base64/previous.txt")).unwrap(),
+            b"previous"
+        );
+        assert!(!fixtures.join("v1alpha1/alg-ecdsa").exists());
+        fs::create_dir(&missing).unwrap();
+        fs::write(missing.join("case.txt"), b"retry").unwrap();
+        mirror_fixtures(&checkout, &workspace).unwrap();
+        assert!(!fixtures.join("v1alpha1/base64/previous.txt").exists());
+        for suite in FIXTURE_DIRS {
+            assert!(
+                fixtures
+                    .join("v1alpha1")
+                    .join(suite)
+                    .join("case.txt")
+                    .is_file()
+            );
+        }
+        assert_eq!(
+            fs::read(fixtures.join("future/sentinel")).unwrap(),
+            b"other version"
+        );
+        assert_eq!(fs::read_dir(&fixtures).unwrap().count(), 2);
     }
 
     #[cfg(unix)]

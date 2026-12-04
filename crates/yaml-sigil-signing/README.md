@@ -1,7 +1,7 @@
 # yaml-sigil-signing
 
 `yaml-sigil-signing` creates signed YAML and protobuf documents for
-[`yaml-sigil`](https://github.com/NVIDIA/yaml-sigil-spec#tldr).
+[`yaml-sigil`](https://github.com/NVIDIA/yaml-sigil-spec/blob/main/v1alpha1/README.md#tldr).
 
 Use this crate to sign payload bytes with Ed25519 or ECDSA P-256 SHA-256 and
 emit a `yaml-sigil` artifact. Choose YAML or protobuf output explicitly for

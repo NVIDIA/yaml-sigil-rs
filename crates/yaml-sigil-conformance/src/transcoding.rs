@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: Copyright 2026 NVIDIA CORPORATION & AFFILIATES
 // SPDX-License-Identifier: Apache-2.0
 
-//! YAML ↔ protobuf transcoding suite — `fixtures/transcoding/`.
+//! YAML ↔ protobuf transcoding suite — `fixtures/v1alpha1/transcoding/`.
 //!
 //! The paired fixtures exercise base64url signature strings that YAML would
 //! resolve as non-string scalars if emitted plainly. Assertions compare parsed

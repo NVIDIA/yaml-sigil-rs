@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: Copyright 2026 NVIDIA CORPORATION & AFFILIATES
 // SPDX-License-Identifier: Apache-2.0
 
-//! Key ID suite — `fixtures/key-id/`.
+//! Key ID suite — `fixtures/v1alpha1/key-id/`.
 //! Covers keyid presence, byte bounds, multibyte boundaries, and line breaks.
 
 use yaml_sigil_transcription::{

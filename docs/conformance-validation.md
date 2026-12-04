@@ -4,7 +4,7 @@ This document records how `yaml-sigil-rs` uses its local conformance fixture
 tree:
 
 ```text
-crates/yaml-sigil-conformance/fixtures/
+crates/yaml-sigil-conformance/fixtures/v1alpha1/
 ```
 
 The fixture tree is a curated import of the spec conformance artifacts used by
@@ -176,6 +176,24 @@ an unnatural workaround.
 
 ## Import Review Notes
 
+- 2026-12-03: Reviewed the complete frozen-layout delta from
+  `b543712441436d7b561286690cc28b06b7ca030a` to the merged specification
+  `9295d4c7c72ec2cb5b7c9056a3164f1d1bed293d`. The importer selects all ten
+  suites from `conformance/v1alpha1/` into local `fixtures/v1alpha1/`, stages
+  the selected tree before replacement, preserves other version trees, and
+  retains destination and source symlink rejection. The fixture loader and
+  direct consumers select the same version. The 139 assets retain all
+  semantic bytes and expected outcomes across 87 upstream cases. Ten text
+  sidecars only repair notice or ACVP provenance comment paths. The imported
+  protobuf and JSON Schema changes only correct source citations; schema
+  identity, shape and wire definitions remain unchanged. Both imported notice
+  copies update paths while preserving source terms; independently packaged
+  notices retain their existing scope and terms. Public contracts, runtime
+  behavior and both import styles remain unchanged. The existing
+  `yaml-sigil-traits` requirement `~0.4.3-rc.1` is retained for this adoption.
+  Reimporting from the merged commit produced the same artifact bytes as the
+  preview. Traits #125 and rs #175 remain open for the book and lifecycle
+  checkpoint reviews after spec #95 and #96.
 - 2026-11-02: Reviewed and refreshed local artifacts from public
   `NVIDIA/yaml-sigil-spec` `main` at
   `b543712441436d7b561286690cc28b06b7ca030a`, advancing the reviewed revision

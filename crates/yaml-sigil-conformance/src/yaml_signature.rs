@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: Copyright 2026 NVIDIA CORPORATION & AFFILIATES
 // SPDX-License-Identifier: Apache-2.0
 
-//! YAML signature-document conformance — `fixtures/yaml-signature-conformance/`.
+//! YAML signature-document conformance — `fixtures/v1alpha1/yaml-signature-conformance/`.
 //!
 //! Drives the verifier-side rules in `verification-api.md` "Structural Rules
 //! By Form" and "Conformance Profiles" as they manifest on the YAML form. The

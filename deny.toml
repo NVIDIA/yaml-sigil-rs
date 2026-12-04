@@ -35,6 +35,8 @@ skip = [
     { crate = "r-efi@5.3.0", reason = "getrandom 0.3 retains the earlier WASI ABI support line." },
     { crate = "syn@2.0.119", reason = "Buffa and cryptographic macros retain syn 2 while newer derives use syn 3." },
     { crate = "windows-sys@0.52.0", reason = "ring retains windows-sys 0.52 while current tooling uses 0.61." },
+    { crate = "windows-link@0.101.0", reason = "Clap's Windows terminal support uses windows-link 0.101 while the remaining graph uses 0.2." },
+    { crate = "windows-sys@0.101.0", reason = "Clap's Windows terminal support uses windows-sys 0.101 while the remaining graph uses 0.61." },
 ]
 skip-tree = []
 

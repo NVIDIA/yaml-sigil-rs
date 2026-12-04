@@ -4,7 +4,7 @@
 [![CI](https://github.com/NVIDIA/yaml-sigil-rs/actions/workflows/ci.yml/badge.svg)](https://github.com/NVIDIA/yaml-sigil-rs/actions/workflows/ci.yml)
 
 `yaml-sigil-rs` provides Rust implementation crates for
-[`yaml-sigil`](https://github.com/NVIDIA/yaml-sigil-spec#tldr). It depends on
+[`yaml-sigil`](https://github.com/NVIDIA/yaml-sigil-spec/blob/main/v1alpha1/README.md#tldr). It depends on
 [`yaml-sigil-traits`](https://crates.io/crates/yaml-sigil-traits) for the
 public extension-trait contract. This workspace implements signing,
 verification, transcription, protobuf wire helpers, YAML signature-document

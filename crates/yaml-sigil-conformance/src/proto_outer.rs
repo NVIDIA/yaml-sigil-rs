@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 //! Protobuf outer-envelope suite — drives the fixtures in
-//! `fixtures/protobuf-conformance/` through
+//! `fixtures/v1alpha1/protobuf-conformance/` through
 //! `Transcriber::decompose` under the two `OuterConformance` modes our IDL
 //! defines (`Strict` and `SignatureStrict`).
 //!

@@ -2,7 +2,7 @@
 # ECDSA procedures and parameters derive from FIPS 186-5, Standards for
 # Efficient Cryptography 1 (SEC 1), and Standards for Efficient
 # Cryptography 2 (SEC 2). They are not relicensed under Apache-2.0.
-# See ../../THIRD_PARTY_NOTICES.md for source terms and caveats.
+# See ../../../THIRD_PARTY_NOTICES.md for source terms and caveats.
 # The test-only private scalar, nonce, and payloads are locally selected.
 
 algorithm: ECDSA_SECP256R1_SHA256_RAW_RS64

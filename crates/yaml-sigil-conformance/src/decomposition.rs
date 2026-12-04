@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: Copyright 2026 NVIDIA CORPORATION & AFFILIATES
 // SPDX-License-Identifier: Apache-2.0
 
-//! YAML decomposition suite — drives `fixtures/yaml-decomposition/`
+//! YAML decomposition suite — drives `fixtures/v1alpha1/yaml-decomposition/`
 //! fixtures through `Transcriber::decompose` (and, where the fixture's expected
 //! outcome straddles decompose → verify, through `Verifier::pre_verify` as well).
 //!

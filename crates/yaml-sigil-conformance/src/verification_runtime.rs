@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: Copyright 2026 NVIDIA CORPORATION & AFFILIATES
 // SPDX-License-Identifier: Apache-2.0
 
-//! Verification runtime suite — `fixtures/verification-runtime/`.
+//! Verification runtime suite — `fixtures/v1alpha1/verification-runtime/`.
 //!
 //! Exercises successful ECDSA verification, runtime algorithm-support
 //! classification, and cryptographic mismatch for both artifact forms.
