@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.6.3-rc.2](https://github.com/NVIDIA/yaml-sigil-rs/compare/yaml-sigil-transcription-v0.6.3-rc.1...yaml-sigil-transcription-v0.6.3-rc.2) - 2026-12-04
+
+### Changed
+
+- Adopt `yaml-sigil-traits ~0.4.3-rc.2` as the shared public contract
+  ([#202](https://github.com/NVIDIA/yaml-sigil-rs/pull/202)).
+
+### Fixed
+
+- *(spec)* import frozen v1alpha1 fixtures by version ([#201](https://github.com/NVIDIA/yaml-sigil-rs/pull/201))
+
 ## [0.6.3-rc.1](https://github.com/NVIDIA/yaml-sigil-rs/compare/yaml-sigil-transcription-v0.6.2...yaml-sigil-transcription-v0.6.3-rc.1) - 2026-11-12
 
 ### Changed
