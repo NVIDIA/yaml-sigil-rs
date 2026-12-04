@@ -40,7 +40,7 @@ publish = false
 yaml-sigil-core = { version = "0.6.3-rc.2", path = "crates/yaml-sigil-core", default-features = false }
 # External split crate; accept the selected RC and stable patches in this minor
 # line while every implementation crate resolves one contract from crates.io.
-yaml-sigil-traits = { version = "~0.4.3-rc.2", default-features = false }
+yaml-sigil-traits = { version = "~0.4.3-rc.3", default-features = false }
 yaml-sigil-transcription = { version = "0.6.3-rc.2", path = "crates/yaml-sigil-transcription", default-features = false }
 yaml-sigil-verification = { version = "0.6.3-rc.2", path = "crates/yaml-sigil-verification", default-features = false }
 yaml-sigil-signing = { version = "0.6.3-rc.2", path = "crates/yaml-sigil-signing", default-features = false }
