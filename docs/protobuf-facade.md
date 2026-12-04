@@ -49,10 +49,10 @@ dependency graph.
 
 ## Exchange bytes with Prost
 
-The examples package pins [`prost`](https://crates.io/crates/prost) to
-`0.14.4` as a development dependency. The example declares `AppArtifact`,
+The examples package uses [`prost`](https://crates.io/crates/prost)
+`0.14` as a development dependency. The example declares `AppArtifact`,
 `AppSignature`, and `AppAlgorithm` locally using Prost's
-[derive annotations](https://docs.rs/prost/0.14.4/prost/#serializing-existing-types).
+[derive annotations](https://docs.rs/prost/0.14.6/prost/#serializing-existing-types).
 It needs no additional code generator or build script.
 
 The declarations follow the field numbers, wire types, optional-field

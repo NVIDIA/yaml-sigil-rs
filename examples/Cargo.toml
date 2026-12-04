@@ -25,20 +25,21 @@ workspace = true
 # every entry available to every example target; the groups do not gate builds.
 
 # Every example: error handling and public document/artifact types.
-anyhow = "1.0"
+anyhow = "1"
 yaml-sigil-core = { workspace = true }
 
 # ring-provider, aws-lc-provider, ring-unqualified-provider, async-provider,
 # and github-keys:
 # CLI arguments, public-key display, signing/verification traits, and facades.
 base64 = { workspace = true }
-clap = { version = "4.6", features = ["derive"] }
+clap = { version = "4", features = ["derive"] }
 signature = { workspace = true }
 yaml-sigil-signing = { workspace = true }
 yaml-sigil-verification = { workspace = true }
 
 # Provider and github-keys file-input tests.
-tempfile = "3"
+# Version 3.4 removes the vulnerable remove_dir_all dependency.
+tempfile = "3.4"
 
 # ring-provider and ring-unqualified-provider: shared native ring adapters.
 ring = "=0.17.14"
@@ -47,7 +48,7 @@ ring = "=0.17.14"
 # FIPS-specific build-tool and platform requirements beyond this example.
 # Keep Windows x86-64 examples runnable when NASM is absent from the host.
 # The provider uses its bundled assembly objects only as a fallback there.
-aws-lc-rs = { version = "=1.18.1", default-features = false, features = ["alloc", "non-fips", "prebuilt-nasm"] }
+aws-lc-rs = { version = "1.17", default-features = false, features = ["alloc", "non-fips", "prebuilt-nasm"] }
 
 # async-provider and github-keys: P-256 worker keys and the adaptation recipe test.
 p256 = { workspace = true }
@@ -58,14 +59,14 @@ tokio = { workspace = true, features = ["macros", "rt", "sync", "net", "time", "
 
 # github-keys: SSH-agent transport and OpenSSH public-key decoding. The agent
 # owns private keys; RSA and SSH compression are not needed by this example.
-russh = { version = "=0.65.0", default-features = false, features = ["ring"] }
+russh = { version = "0.65", default-features = false, features = ["ring"] }
 # github-keys: anonymous HTTPS discovery, JSON responses, and local verification.
-ureq = { version = "3.4", default-features = false, features = ["rustls"] }
+ureq = { version = "3.5", default-features = false, features = ["rustls"] }
 serde_json = { workspace = true }
 ed25519-dalek = { workspace = true }
 
 # protobuf-facade: application-owned message types and both wire directions.
-prost = "=0.14.4"
+prost = "0.14"
 
 # Execute the parser and round-trip tests in cargo test --workspace.
 [[example]]

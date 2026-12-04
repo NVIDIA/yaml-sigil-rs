@@ -34,7 +34,7 @@ cargo run --package yaml-sigil-examples --example protobuf-facade
 ```
 
 The YAML flow uses the core API without directly importing a YAML backend.
-The protobuf flow adds `prost` `0.14.4` as an example development dependency
+The protobuf flow adds `prost` `0.14` as an example development dependency
 and uses annotated application types without adding a code generator.
 Neither example directly imports Buffa or Noyalib. The guides explain the
 [YAML data-model boundary](../docs/yaml-facade.md) and
@@ -53,7 +53,7 @@ cargo test --package yaml-sigil-examples --example protobuf-facade
 
 The [`github-keys` example](./github-keys/README.md) signs through an SSH agent
 with a qualified asynchronous provider and verifies locally with public keys.
-It uses `russh` `0.65.0` for SSH-agent transport and OpenSSH key decoding.
+It uses `russh` `0.65` for SSH-agent transport and OpenSSH key decoding.
 Omit `--signer` to use supported agent identities, or restrict keys to a GitHub
 username or explicit OpenSSH public key. Both commands accept
 `--key-fingerprint`. The [numbered walkthrough](./github-keys/README.md#walkthrough)

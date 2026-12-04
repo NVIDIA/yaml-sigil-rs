@@ -64,7 +64,7 @@ serde = { version = "1", features = ["derive"] }
 noyalib = { workspace = true }
 p256 = { workspace = true, optional = true }
 thiserror = "2"
-tracing = "0.1"
+tracing = "0.1.40"
 yaml-sigil-traits = { workspace = true, default-features = false }
 buffa = { workspace = true }
 jsonschema = { workspace = true, optional = true }
