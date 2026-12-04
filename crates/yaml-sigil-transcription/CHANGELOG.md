@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.6.3-rc.3](https://github.com/NVIDIA/yaml-sigil-rs/compare/yaml-sigil-transcription-v0.6.3-rc.2...yaml-sigil-transcription-v0.6.3-rc.3) - 2026-12-04
+
+### Other
+
+- update Cargo.toml dependencies
+
 ## [0.6.3-rc.2](https://github.com/NVIDIA/yaml-sigil-rs/compare/yaml-sigil-transcription-v0.6.3-rc.1...yaml-sigil-transcription-v0.6.3-rc.2) - 2026-12-04
 
 ### Changed
